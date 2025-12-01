@@ -1,0 +1,65 @@
+/* ===== NAVIGASI MODERN & RAPI ===== */
+
+nav ul{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+nav a{
+  padding:8px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  position:relative;
+  transition:0.3s ease;
+}
+
+/* underline animasi */
+nav a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:0.3s ease;
+  transform:translateX(-50%);
+  border-radius:2px;
+}
+
+nav a:hover{
+  color:var(--accent);
+}
+
+nav a:hover::after{
+  width:60%;
+}
+
+/* menu aktif */
+nav a.active{
+  color:var(--accent);
+}
+
+nav a.active::after{
+  width:60%;
+}
+
+/* tombol CTA jualan */
+nav a.cta{
+  background:var(--accent);
+  color:#fff;
+  padding:10px 22px;
+  border-radius:999px;
+  box-shadow:0 8px 20px rgba(53,39,31,0.22);
+}
+
+nav a.cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(53,39,31,0.28);
+}

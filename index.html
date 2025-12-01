@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Caramel — Caramel Dream By Silpiii</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --lux-font: 'Playfair Display', serif;
+      --bg:#fbf7f3;
+      --card:#fffaf6;
+      --accent:#c49a6c; /* pastel coklat solid */
+      --accent-soft:#efd8c4; /* pastel coklat muda */
+      --muted:#7a6b5f;
+      --text:#35271f;
+      --radius:18px;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 36px;background:#fff3ec;position:sticky;top:0;z-index:30;box-shadow:0 8px 22px rgba(0,0,0,0.04)}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo-text{
+      padding:16px 20px;
+      border-radius:18px;
+      background:#d2b49a;
+      color:#fff;
+      font-weight:700;
+      font-family:var(--lux-font);
+      font-size:18px;
+      letter-spacing:1px;
+      line-height:1.1;
+      text-align:center;
+      box-shadow:0 10px 22px rgba(51,34,25,0.10)
+    }
+    .brand h1{margin:0;font-family:'Playfair Display', serif;font-size:20px;letter-spacing:0.6px}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.cta{background:var(--accent);color:white;border-radius:999px;padding:10px 22px;box-shadow:0 6px 14px rgba(53,39,31,0.18)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center;padding:56px 36px}
+    .hero-left h2{font-family:'Playfair Display', serif;font-size:34px;margin:0 0 12px;color:var(--text)}
+    .hero-left p{margin:0 0 18px;color:var(--muted);line-height:1.7;max-width:720px}
+    .hero-left .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:999px;border:none;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid rgba(53,39,31,0.08)}
+
+    .hero-card{
+      background-color:#ead3bd;
+      background-image:url('https://images.unsplash.com/photo-1606312610486-0a3f4f2b3b23?q=80&w=1200&auto=format&fit=crop');
+      background-repeat:no-repeat;
+      background-position:center;
+      background-size:contain; /* gambar utuh, tidak terpotong */
+      border-radius:22px;
+      padding:20px;
+      min-height:300px;
+      box-shadow:0 24px 50px rgba(53,39,31,0.08);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      color:#fff
+    }
+    .hero-card .overlay{background:rgba(53,39,31,0.35);padding:18px;border-radius:14px}
+    .hero-card h3{margin:0;font-family:'Playfair Display', serif}
+
+    main{padding:10px 36px 64px}
+    .section-title{display:flex;align-items:end;justify-content:space-between;margin:18px 0}
+    .section-title h3{margin:0;font-family:'Playfair Display', serif;font-size:24px}
+    .section-title p{margin:0;color:var(--muted)}
+
+    /* grid & cards — DIRAPIKAN */
+    .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+
+    .item{
+      background:var(--card);
+      border-radius:20px;
+      padding:14px;
+      border:1px solid rgba(53,39,31,0.05);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      transition:transform .28s,box-shadow .28s;
+      min-height:100%;
+    }
+    .item:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(53,39,31,0.12)}
+
+    .thumb{
+      height:170px;
+      border-radius:14px;
+      overflow:hidden;
+      display:block;
+      background:#f5ecdf;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .name-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .name{
+      font-family:'Playfair Display', serif;
+      font-size:16px;
+      margin:0;
+      line-height:1.4;
+      max-width:70%;
+    }
+    .price{font-weight:800;color:var(--accent);white-space:nowrap}
+
+    .desc{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:auto; /* tombol selalu ke bawah */
+    }
+
+    footer{padding:36px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr 320px}}
+    @media (max-width:920px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr}
+      .hero-card{min-height:260px}
+      nav ul{flex-wrap:wrap;justify-content:flex-end}
+    }
+    @media (max-width:520px){
+      header{padding:14px;flex-direction:column;gap:12px}
+      nav ul{justify-content:center}
+      nav a.cta{width:100%;text-align:center}
+      main{padding:12px}
+      .section-title{flex-direction:column;align-items:flex-start;gap:6px}
+      .grid{grid-template-columns:1fr}
+      .thumb{height:220px}
+      .hero-card{min-height:240px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-text">silpi<br>caramelll</div>
+      <div>
+        <h1>soft caramel</h1>
+        <p>silpii Caramel Pastry Boutique</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a class="cta" href="#">Pesan Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h2>Les délices — manisnya melekat,lembutnya mengikat</h2>
+      <p>10 varian kue khas Jepang dengan aroma pandan keju coklat coffe dan coklat milo</p>
+      <div class="cta-row">
+        <button class="btn primary">Lihat Semua Menu</button>
+        <button class="btn ghost">Hubungi Kami</button>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="overlay">
+        <h3>Spesial Hari Ini</h3>
+        <p>Promo paket 5 kue pilihan — kemasan eksklusif dan gratis ongkir untuk area terpilih.</p>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <div class="section-title">
+      <h3 id="menu"> Variant Cake Caramel (10)</h3>
+      <p>caramel berkualitas rasa yang berkualitas</p>
+    </div>
+
+    <div class="grid">
+      <!-- 10 items -->
+      <article class="item">
+        <a class="thumb" href="#"><img src="Authentic Taiyaki Recipe – Make Japanese Fish Cakes at Home.jpeg" alt="Dorayaki Karamel"></a>
+        <div class="name-row"><h4 class="name">Dorayaki Karamel</h4><div class="price">Rp28.000</div></div>
+        <p class="desc">Pancake lembut isi krim karamel lembut — klasik dan nikmat.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Salted Caramel Cake_ A Sweet and Salty Celebration (1).jpeg" alt="Taiyaki Karamel"></a>
+        <div class="name-row"><h4 class="name">fishh salted Karamel</h4><div class="price">Rp30.000</div></div>
+        <p class="desc">Kue ikan renyah di luar, lembut di dalam dengan isian karamel kental.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="choco mochi pt 2.jpeg" alt="Mochi Karamel"></a>
+        <div class="name-row"><h4 class="name">Mochi Karamel</h4><div class="price">Rp24.000</div></div>
+        <p class="desc">Klepon ala Jepang, kenyal dan diisi karamel cair.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Veg Grilled Sandwich Served with Ketchup, Isolated Over a Rustic Wooden Background, Selective Focus Stock Photo - Image of french, closeup_ 224440470.jpeg" alt="Castella Karamel"></a>
+        <div class="name-row"><h4 class="name">Castella Karamel</h4><div class="price">Rp34.000</div></div>
+        <p class="desc">dengan cita rasa yg khas aroma manis karamel  yg memenuhi udara.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Purin (Crème Caramel) from Various Anime & Manga.jpeg" alt="Purin Karamel"></a>
+        <div class="name-row"><h4 class="name">Purin Karamel</h4><div class="price">Rp20.000</div></div>
+        <p class="desc">Puding lembut bercita rasa karamel, tekstur seperti buttercream.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="🍫✨ Chocolate Swiss Roll Cake.jpeg" alt="Swiss Roll Karamel"></a>
+        <div class="name-row"><h4 class="name">Swiss Roll Karamel</h4><div class="price">Rp32.000</div></div>
+        <p class="desc">swiss roll menampilkan pola spiral cantik.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Mochi Brownies.jpeg" alt="Daifuku Karamel"></a>
+        <div class="name-row"><h4 class="name">Daifuku Karamel</h4><div class="price">Rp26.000</div></div>
+        <p class="desc">Mochi kecil isi karamel dan kacang, cocok untuk cemilan.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Aurélien Cohen Thibault _ 🍰 on Instagram_ “[CHALLENGE] C H O C O L A T - S E S A M E _ ➡️ Si on atteint 250 COMMENTAIRES, je vous posterai la recette en story ! ☺️ . Vous avez l'air…”" alt="Kasutera Karamel"></a>
+        <div class="name-row"><h4 class="name">Kasutera Karamel</h4><div class="price">Rp36.000</div></div>
+        <p class="desc">caramel yang enak memliki aroma manis yang mengoda.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Chocolate Crepe Cake.jpeg" alt="Caramel Mille Crepe"></a>
+        <div class="name-row"><h4 class="name">Mille Crepe Karamel</h4><div class="price">Rp38.000</div></div>
+        <p class="desc">Lapisan crepe tipis bertumpuk dengan krim dan saus karamel.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+      <article class="item">
+        <a class="thumb" href="#"><img src="Crème Brûlée Recipe_ A Classic French Dessert - cucina flavors.jpeg" alt="Signature Caramel Tart"></a>
+        <div class="name-row"><h4 class="name">Signature Caramel Tart</h4><div class="price">Rp45.000</div></div>
+        <p class="desc">Tart renyah dengan lapisan karamel kental dan kristal garam laut.</p>
+        <div class="actions"><button class="btn primary">Beli</button><button class="btn ghost">Detail</button></div>
+      </article>
+
+    </div>
+
+    <section id="about" style="margin-top:36px;background:#f5eadf;padding:20px;border-radius:14px">
+      <h4 style="margin:0 0 8px;font-family:'Playfair Display', serif">Tentang silpii caramel</h4>
+      <p style="margin:0;color:var(--muted)">Dibuat dengan sepenuh hati dan bahan pilihan. Kemasan elegan cocok untuk hadiah. Pemesanan custom tersedia untuk acara.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Rohmatul Aizah Silvi y 32 caramel — Japanese Caramel Pastry Boutique
+  </footer>
+</body>
+</html>
